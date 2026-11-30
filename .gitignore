@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+
+# 构建产物
+dist/
+release/
+build-cache/
+
+# 设备分析中间文件（不要提交：驱动二进制、日志、抓包）
+device/
+*.ko
+*.log
+trace*.txt
+keys.log
+
+# 编辑器
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
