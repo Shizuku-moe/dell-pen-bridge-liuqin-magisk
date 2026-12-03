@@ -1,0 +1,80 @@
+name: 问题反馈 / Bug report
+description: 侧键、顶部键不工作，或安装失败
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交前请先看 README 的「排查」一节，并运行下面的自查，把结果贴进来能省很多来回：
+
+        ```sh
+        su -c 'sh /data/adb/modules/dell_pen_bridge_liuqin/bin/compat.sh'
+        ```
+
+  - type: input
+    id: device
+    attributes:
+      label: 机型 / 代号
+      placeholder: 小米平板 6 Pro（liuqin）
+    validations:
+      required: true
+
+  - type: input
+    id: rom
+    attributes:
+      label: 系统版本
+      placeholder: V14.0.3.0.TMYCNXM（Android 13）
+    validations:
+      required: true
+
+  - type: input
+    id: kernel
+    attributes:
+      label: 内核版本
+      placeholder: 5.10.136-android12-9-00021-g821df8f5bd36-ab9585204
+    validations:
+      required: true
+
+  - type: input
+    id: versions
+    attributes:
+      label: Magisk / 模块 / 焦点笔 Plus 版本
+      placeholder: Magisk 30.7 · 模块 v0.3.5 · 焦点笔 Plus 1.2.1
+    validations:
+      required: true
+
+  - type: input
+    id: driver
+    attributes:
+      label: 触控驱动 SHA256
+      description: '`su -c "sha256sum /vendor/lib/modules/nt36532_touch.ko"`'
+      placeholder: 2508b6b8…
+    validations:
+      required: false
+
+  - type: textarea
+    id: compat
+    attributes:
+      label: compat.sh 输出
+      description: '`su -c "sh /data/adb/modules/dell_pen_bridge_liuqin/bin/compat.sh"`'
+      render: shell
+    validations:
+      required: true
+
+  - type: textarea
+    id: symptom
+    attributes:
+      label: 具体现象
+      description: 哪个键、什么手势、期望什么、实际发生了什么；是否已重启、是否被「动作」按钮暂停
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志（可选）
+      description: '`cat /dev/dell_pen_bridge_liuqin/run.log` 与 `cat /dev/dell_pen_top_liuqin/run.log`'
+      render: shell
+    validations:
+      required: false

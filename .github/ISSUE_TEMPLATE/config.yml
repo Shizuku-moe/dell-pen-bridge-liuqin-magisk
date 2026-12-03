@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 使用说明 / README
+    url: https://github.com/Shizuku-moe/dell-pen-bridge-liuqin-magisk#readme
+    about: 安装、顶部键配置、换 ROM 自查、排查
+  - name: 换 ROM 前的自查方法
+    url: https://github.com/Shizuku-moe/dell-pen-bridge-liuqin-magisk/blob/main/README.md#-换-rom--内核自查
+    about: compat.sh 的用法与结果判读

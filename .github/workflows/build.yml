@@ -1,0 +1,37 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 静态校验（文件清单 / 换行 / 权限 / ELF / SHA256 / 脚本要点）
+        run: python build_module.py --check
+
+      - name: 打包模块
+        run: python build_module.py
+
+      - name: 校验产物
+        run: |
+          cd dist
+          sha256sum -c ./*.sha256
+          python -c "import json;d=json.load(open('build-manifest.json'));print(d['artifact'], d['sha256'])"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: magisk-module
+          path: |
+            dist/*.zip
+            dist/*.sha256
+            dist/build-manifest.json
